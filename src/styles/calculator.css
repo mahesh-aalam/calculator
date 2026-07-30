@@ -1,0 +1,214 @@
+/* =========================================================
+   CSS Custom Properties
+   ========================================================= */
+:root {
+  --color-bg: #1c1c1e;
+  --color-calculator-bg: #1c1c1e;
+  --color-display-bg: #1c1c1e;
+  --color-display-text: #ffffff;
+  --color-display-expression: #888;
+
+  --color-btn-digit: #333336;
+  --color-btn-digit-hover: #48484a;
+  --color-btn-function: #505053;
+  --color-btn-function-hover: #636366;
+  --color-btn-operator: #ff9f0a;
+  --color-btn-operator-hover: #ffb340;
+  --color-btn-equals: #ff9f0a;
+  --color-btn-equals-hover: #ffb340;
+  --color-btn-text-light: #ffffff;
+  --color-btn-text-dark: #000000;
+  --color-error: #ff453a;
+
+  --radius-calculator: 20px;
+  --radius-btn: 50%;
+  --btn-size: 72px;
+  --gap: 12px;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =========================================================
+   Reset & Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   App Layout
+   ========================================================= */
+.app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* =========================================================
+   Calculator Container
+   ========================================================= */
+.calculator {
+  background-color: var(--color-calculator-bg);
+  border-radius: var(--radius-calculator);
+  padding: 20px;
+  width: calc(var(--btn-size) * 4 + var(--gap) * 3 + 40px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================================
+   Display
+   ========================================================= */
+.display {
+  background-color: var(--color-display-bg);
+  padding: 12px 8px 8px;
+  text-align: right;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.display__expression {
+  color: var(--color-display-expression);
+  font-size: 18px;
+  min-height: 24px;
+  word-break: break-all;
+}
+
+.display__value {
+  color: var(--color-display-text);
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1.1;
+  word-break: break-all;
+  transition: font-size 0.1s ease;
+}
+
+.display__value--error {
+  color: var(--color-error);
+  font-size: 26px;
+}
+
+/* =========================================================
+   Keypad Grid
+   ========================================================= */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, var(--btn-size));
+  grid-template-rows: repeat(5, var(--btn-size));
+  gap: var(--gap);
+  justify-content: center;
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn {
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border: none;
+  border-radius: var(--radius-btn);
+  font-size: 24px;
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: filter 0.1s ease, transform 0.05s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.94);
+  filter: brightness(1.2);
+}
+
+.btn--digit {
+  background-color: var(--color-btn-digit);
+  color: var(--color-btn-text-light);
+}
+
+.btn--digit:hover {
+  background-color: var(--color-btn-digit-hover);
+}
+
+.btn--function {
+  background-color: var(--color-btn-function);
+  color: var(--color-btn-text-light);
+  font-size: 20px;
+}
+
+.btn--function:hover {
+  background-color: var(--color-btn-function-hover);
+}
+
+.btn--operator {
+  background-color: var(--color-btn-operator);
+  color: var(--color-btn-text-dark);
+  font-size: 28px;
+}
+
+.btn--operator:hover {
+  background-color: var(--color-btn-operator-hover);
+}
+
+.btn--equals {
+  background-color: var(--color-btn-equals);
+  color: var(--color-btn-text-dark);
+  font-size: 28px;
+}
+
+.btn--equals:hover {
+  background-color: var(--color-btn-equals-hover);
+}
+
+/* =========================================================
+   Responsive — smaller screens
+   ========================================================= */
+@media (max-width: 400px) {
+  :root {
+    --btn-size: 60px;
+    --gap: 10px;
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .display__value {
+    font-size: 44px;
+  }
+
+  .btn {
+    font-size: 20px;
+  }
+
+  .btn--function {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --btn-size: 52px;
+    --gap: 8px;
+  }
+
+  .display__value {
+    font-size: 36px;
+  }
+}
